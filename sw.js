@@ -1,6 +1,6 @@
 /* MY FINANCE service worker: menyimpan tampilan aplikasi agar cepat dibuka.
    Data keuangan TIDAK disimpan di sini; selalu diambil dari server (Apps Script). */
-const VERSION = '668087f643';
+const VERSION = 'dc55d0bbf4';
 const CACHE = 'mf-shell-' + VERSION;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 const CDN = 'https://cdn.jsdelivr.net/';

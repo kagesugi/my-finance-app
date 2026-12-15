@@ -16,6 +16,11 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <script>try{var mfT=localStorage.getItem('mf-theme')||'auto';if(mfT==='dark'||(mfT==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <style>html.dark body{background:#0b1310}html.dark .auth-card{background:#141f1b;color:#dfe9e4}</style>
   <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
   <style>
     :root{--green:#176b4d;--pale:#eaf4ee;--ink:#20312b;--muted:#718078;--line:#e5ece8;--bg:#f7faf8}
@@ -437,6 +442,112 @@
     body.pwa .auth-link{display:block}
     .install-hint:empty{display:none}.app-panel .toolbar:has(button:not([hidden])){margin-top:4px}
     @media (display-mode: standalone){body{overscroll-behavior-y:none}}
+    /* ===== v6: font, skeleton, form transaksi cepat, pengaturan ===== */
+    body,button,input,select,textarea{font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
+    h1,h2,h3,.value,.hero-balance{letter-spacing:-.02em}
+    .skel{display:none}body.skeleton .section{display:none!important}body.skeleton .skel{display:block}
+    .sk{background:linear-gradient(90deg,#e8efeb 0%,#f5f9f7 45%,#e8efeb 90%);background-size:220% 100%;animation:mfShimmer 1.25s linear infinite;border-radius:18px}
+    @keyframes mfShimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+    .sk-hero{height:230px;border-radius:28px;margin-bottom:18px;background:linear-gradient(90deg,#cfe3d9 0%,#e3efe9 45%,#cfe3d9 90%);background-size:220% 100%}
+    .sk-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}.sk-card{height:132px}
+    .sk-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}.sk-chart{height:270px}
+    .sk-line{height:12px;border-radius:8px;margin:0 0 10px}
+    @media(max-width:850px){.sk-row{grid-template-columns:1fr 1fr}.sk-row .sk:last-child{grid-column:1/-1}.sk-grid{grid-template-columns:1fr}.sk-hero{height:330px}}
+
+    /* form transaksi cepat */
+    .qa{position:fixed;inset:0;z-index:60;display:none}.qa.show{display:block}
+    .qa-backdrop{position:absolute;inset:0;background:rgba(10,25,19,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:mfFade .2s ease both}
+    @keyframes mfFade{from{opacity:0}to{opacity:1}}
+    .qa-sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(500px,calc(100% - 32px));max-height:min(860px,calc(100% - 40px));display:flex;flex-direction:column;background:#fff;border-radius:28px;box-shadow:0 30px 80px -20px rgba(0,30,20,.5);overflow:hidden;animation:mfQaIn .32s var(--ease-out) both}
+    @keyframes mfQaIn{from{opacity:0;translate:0 24px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+    .qa-grab{display:none;width:42px;height:5px;border-radius:9px;background:#d5e0da;margin:9px auto 0}
+    .qa-head{display:flex;align-items:center;gap:10px;padding:16px 16px 4px}
+    .qa-seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);background:#f0f5f2;border-radius:14px;padding:4px;position:relative}
+    .qa-seg button{border:0;background:none;padding:9px 4px;border-radius:11px;font-weight:700;font-size:13px;color:#5d7067;cursor:pointer;position:relative;z-index:1;transition:color .2s}
+    .qa-seg button.on{color:#fff}
+    .qa-seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:11px;background:var(--qa-c,#d6455d);transition:transform .32s var(--ease-out),background .25s;box-shadow:0 6px 14px -6px var(--qa-c,#d6455d)}
+    .qa-x{width:38px;height:38px;border:0;border-radius:12px;background:#f0f5f2;color:#5d7067;font-size:16px;cursor:pointer;flex:0 0 auto}
+    .qa-scroll{flex:1;overflow:auto;padding:6px 18px 12px;overscroll-behavior:contain}
+    .qa-amount{display:flex;align-items:baseline;justify-content:center;gap:6px;padding:16px 0 6px;color:var(--qa-c,#d6455d);transition:color .25s}
+    .qa-cur{font-size:20px;font-weight:700;opacity:.8}
+    .qa-num{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.05;min-width:.6em;text-align:center;word-break:break-all}
+    .qa-num.zero{color:#b6c4bd}.qa-num.bump{animation:mfBump .18s ease}
+    @keyframes mfBump{50%{transform:scale(1.06)}}
+    .qa-caret{width:2px;height:38px;background:currentColor;border-radius:2px;align-self:center;animation:mfBlink 1s steps(1) infinite;opacity:.7}
+    @keyframes mfBlink{50%{opacity:0}}
+    .qa-quick{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+    .qa-quick button{border:1px solid #e1ebe5;background:#f7faf8;border-radius:999px;padding:7px 13px;font-weight:700;font-size:12.5px;color:#3f544a;cursor:pointer}
+    .qa-quick button:active{scale:.95}
+    .qa-label{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#8a9b92;margin:10px 2px 8px}
+    .qa-cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+    .qa-cat{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:16px;cursor:pointer;color:#3f544a;font-size:11px;font-weight:650;line-height:1.2;text-align:center;transition:background .15s}
+    .qa-cat .ci{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:21px;background:var(--cat-bg);color:var(--cat-fg);transition:transform .2s var(--ease-out),box-shadow .2s}
+    .qa-cat.on{background:#f0f7f3}.qa-cat.on .ci{transform:scale(1.08);box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--cat-fg)}
+    .qa-cat span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .qa-accs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.qa-accs::-webkit-scrollbar{display:none}
+    .qa-acc{flex:0 0 auto;display:flex;align-items:center;gap:9px;border:1.5px solid #e3ece7;background:#fff;border-radius:16px;padding:7px 12px 7px 7px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+    .qa-acc .acc-avatar{width:32px;height:32px;border-radius:11px;font-size:11px}
+    .qa-acc b{display:block;font-size:13px;color:#22352c}.qa-acc small{display:block;font-size:11px;color:#81948a;margin-top:1px}
+    .qa-acc.on{border-color:var(--qa-c,#0a8a5c);background:#f4faf7}
+    .qa-to{display:none}.qa.transfer .qa-to{display:flex}.qa.transfer .qa-label.qa-to{display:block}.qa.transfer .qa-catwrap{display:none}
+    .qa-details{display:grid;gap:10px;margin-top:12px}
+    .qa-dates{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .qa-dates button{border:1.5px solid #e3ece7;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:12.5px;color:#3f544a;cursor:pointer}
+    .qa-dates button.on{border-color:#0a8a5c;background:#eaf6f0;color:#0a6e4b}
+    .qa-dates input{border:1.5px solid #e3ece7;border-radius:12px;padding:7px 10px;font:inherit;font-size:12.5px;width:auto;flex:1;min-width:130px;background:#fff;color:#3f544a}
+    .qa-dates input.on{border-color:#0a8a5c;background:#eaf6f0}
+    .qa-note,.qa-fee input{width:100%;border:1.5px solid #e3ece7;border-radius:14px;padding:12px 14px;font:inherit;font-size:14px;background:#f9fbfa}
+    .qa-note:focus,.qa-fee input:focus,.qa-dates input:focus{outline:none;border-color:#0a8a5c;box-shadow:0 0 0 3px rgba(10,138,92,.14)}
+    .qa-fee-toggle{justify-self:start;border:0;background:none;color:#0a8a5c;font-weight:700;font-size:12.5px;padding:2px;cursor:pointer}
+    .qa-fee{display:none}.qa-fee.show{display:block}.qa-fee label{display:block;font-size:12px;font-weight:650;color:#5d7067;margin:0 0 6px}
+    .qa-bottom{padding:10px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #edf2ef;background:#fbfdfc}
+    .qa-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+    .qa-keys button{height:50px;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 0 #e3ece7,0 0 0 1px #edf2ef;font-size:21px;font-weight:700;color:#22352c;cursor:pointer;touch-action:manipulation}
+    .qa-keys button:active{background:#eaf3ee;scale:.96}.qa-keys .k-alt{font-size:15px;color:#5d7067}
+    .qa-save{width:100%;height:54px;border-radius:16px;font-size:16px;font-weight:800;border:0;color:#fff;background:linear-gradient(135deg,var(--qa-c,#0a8a5c),var(--qa-c2,#16a36f));box-shadow:0 12px 24px -12px var(--qa-c,#0a8a5c);cursor:pointer;transition:filter .2s,opacity .2s}
+    .qa-save:disabled{opacity:.55;cursor:default;box-shadow:none}
+    .qa-done{position:absolute;inset:0;background:rgba(255,255,255,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:3}
+    .qa-done.show{display:flex;animation:mfFade .15s ease both}
+    .qa-done svg{width:86px;height:86px}.qa-done circle{fill:#e7f6ee;stroke:#16a36f;stroke-width:3;stroke-dasharray:240;stroke-dashoffset:240;animation:mfStroke .45s ease forwards}
+    .qa-done path{fill:none;stroke:#0a8a5c;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:mfStroke .3s .35s ease forwards}
+    @keyframes mfStroke{to{stroke-dashoffset:0}}
+    .qa-done b{font-size:18px;color:#0a6e4b}.qa-done small{color:#6d8077;font-size:13px;margin-top:-8px}
+    @media (hover:hover) and (pointer:fine) and (min-width:851px){.qa-keys{display:none}.qa-hint{display:block!important}}
+    .qa-hint{display:none;text-align:center;font-size:11.5px;color:#93a39b;margin:-6px 0 10px}
+    @media(max-width:850px){
+      .qa-sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:calc(100% - 28px);border-radius:26px 26px 0 0;animation:mfQaUp .34s var(--ease-out) both}
+      @keyframes mfQaUp{from{translate:0 100%}to{translate:0 0}}
+      .qa-grab{display:block}.qa-head{padding-top:10px}
+      .qa-cats{grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:none;grid-auto-columns:76px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+      .qa-cats::-webkit-scrollbar{display:none}
+      .qa-num{font-size:42px}.qa-keys button{height:48px}
+    }
+    @media(max-height:700px) and (max-width:850px){.qa-keys button{height:42px}.qa-amount{padding-top:8px}.qa-num{font-size:36px}}
+
+    /* pengaturan: tampilan, telegram, otomatisasi */
+    .seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#f0f5f2;border-radius:14px;padding:4px;gap:4px}
+    .seg button{border:0;background:none;padding:9px 14px;border-radius:11px;font-weight:700;font-size:13px;color:#5d7067;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center}
+    .seg button.on{background:#fff;color:#0a6e4b;box-shadow:0 4px 12px -6px rgba(0,40,25,.35)}
+    .switch-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #eef3f0}.switch-row:first-child{border-top:0}
+    .switch-row .sr-copy{flex:1;min-width:0}.switch-row b{display:block;font-size:13.5px;color:#22352c}.switch-row small{display:block;font-size:12px;color:#81948a;margin-top:2px;line-height:1.4}
+    .switch{position:relative;flex:0 0 46px;height:28px;cursor:pointer}.switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+    .switch span{position:absolute;inset:0;border-radius:99px;background:#d4dfd9;transition:background .2s}
+    .switch span:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .25s var(--ease-out)}
+    .switch input:checked+span{background:#16a36f}.switch input:checked+span:after{transform:translateX(18px)}
+    .switch input:focus-visible+span{box-shadow:0 0 0 3px rgba(10,138,92,.25)}
+    .tg-status{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#f3f8f5;margin:4px 0 12px}
+    .tg-status .tg-ico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#229ed9;color:#fff;flex:0 0 auto}
+    .tg-status .tg-ico svg{width:22px;height:22px;fill:currentColor}
+    .tg-status b{display:block;font-size:14px;color:#22352c}.tg-status small{display:block;font-size:12px;color:#6d8077;margin-top:2px}
+    .tg-status small b{display:inline;font-size:inherit;color:inherit}.tg-status.ok{background:#eaf7f0}.tg-status.ok b{color:#0a6e4b}
+    .tg-steps{margin:0 0 12px;padding-left:20px;color:#4f6359;font-size:13px;line-height:1.65}.tg-steps code{background:#eef4f1;padding:1px 6px;border-radius:6px;font-size:12px}
+    .tg-token{display:flex;gap:8px;flex-wrap:wrap}.tg-token input{flex:1;min-width:200px}
+    .hour-pick{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #eef3f0}.hour-pick select{width:auto}
+    .auto-warn{padding:11px 13px;border-radius:14px;background:#fff6e5;color:#8a5a00;font-size:12.5px;line-height:1.5;margin:0 0 10px}.auto-warn code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px}
+    .auto-ok{padding:10px 13px;border-radius:14px;background:#eaf7f0;color:#0a6e4b;font-size:12.5px;font-weight:650;margin:0 0 10px}
+    .debt-bill{border-left:3px solid #e0a100}
+    a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.notif-toggles .qa-label{margin-top:16px}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1}}
 
     /* ===== Login ===== */
@@ -512,6 +623,7 @@
   </aside>
   <main>
     <div class="top"><div><h1 id="pageTitle">Dashboard</h1><div class="sub" id="pageSub">Ringkasan kondisi keuangan pribadi bulan ini.</div></div><button class="primary top-add" onclick="openTx()">+ Transaksi</button></div>
+    <div class="skel" id="skel" aria-hidden="true"><div class="sk sk-hero"></div><div class="sk-row"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div><div class="sk-grid"><div class="sk sk-chart"></div><div class="sk sk-chart"></div></div></div>
     <section id="dashboard" class="section active">
       <div class="hero reveal">
         <div class="hero-main">
@@ -650,7 +762,7 @@
       <div class="panel"><div class="panel-head"><h3>Riwayat harga</h3><span class="sub small">12 pembaruan terakhir</span></div><div class="tablewrap" id="goldHistoryTable"></div></div>
     </section>
     <section id="settings" class="section">
-      <div class="settings-grid"><div class="settings-col"><div class="panel app-panel" id="appPanel"><h3>Aplikasi</h3><p class="sub" id="appPanelText">Pasang MY FINANCE di layar utama HP atau laptop agar terbuka seperti aplikasi biasa.</p><div class="toolbar"><button class="primary" id="installBtn" onclick="installApp()" hidden>Pasang aplikasi</button><button class="secondary" id="serverBtn" onclick="lockApp().then(showServerSetup)" hidden>Ganti URL server</button></div><p class="sub install-hint" id="installHint"></p></div><div class="panel security-panel"><h3>Keamanan</h3><p class="sub">Aplikasi meminta PIN setiap kali dibuka. Tanpa "Ingat perangkat", aplikasi terkunci otomatis setelah 15 menit tidak dipakai.</p><div class="toolbar"><button class="primary" onclick="openChangePin()">Ganti PIN</button><button class="secondary" onclick="logoutAll()">Keluar dari semua perangkat</button><button class="secondary" onclick="lockApp()">Kunci sekarang</button></div></div><div class="panel"><h3>Tanggal Mulai Pencatatan</h3><p class="sub">Saldo awal rekening dianggap sebagai saldo pada tanggal ini. Transaksi dan transfer sebelum tanggal mulai tetap tersimpan sebagai riwayat, tetapi tidak dihitung lagi dalam saldo saat ini.</p><div class="formgrid"><div class="field"><label>Tanggal mulai pencatatan</label><input id="accountingStartDate" type="date"></div></div><button class="primary" onclick="saveAccountingStartDate()">Simpan tanggal mulai</button></div><div class="panel"><h3>Database Google Sheets</h3><p class="sub">Seluruh transaksi dan data aplikasi tersimpan di spreadsheet pribadi Anda.</p><button class="secondary" onclick="openDatabase()">Buka database Google Sheets</button></div><div class="panel"><h3>Format import</h3><p class="sub">Excel (.xlsx/.xls) dan CSV. Baris wajib memiliki kolom Tanggal, Jenis, Rekening, Nominal. Kolom Kategori dan Keterangan opsional.</p></div></div><div class="settings-col"><div class="panel"><h3>Penjelasan Kategori</h3><p class="sub">Panduan penggunaan kategori untuk membantu menentukan pencatatan transaksi secara konsisten.</p><div id="categoryGuide"></div></div></div></div>
+      <div class="settings-grid"><div class="settings-col"><div class="panel app-panel" id="appPanel"><h3>Aplikasi</h3><p class="sub" id="appPanelText">Pasang MY FINANCE di layar utama HP atau laptop agar terbuka seperti aplikasi biasa.</p><div class="toolbar"><button class="primary" id="installBtn" onclick="installApp()" hidden>Pasang aplikasi</button><button class="secondary" id="serverBtn" onclick="lockApp().then(showServerSetup)" hidden>Ganti URL server</button></div><p class="sub install-hint" id="installHint"></p></div><div class="panel"><h3>Tampilan</h3><p class="sub">Mode gelap nyaman di malam hari dan hemat baterai. "Otomatis" mengikuti pengaturan HP atau laptop.</p><div class="seg" id="themeSeg"><button type="button" data-theme="light" onclick="setTheme('light')">☀️ Terang</button><button type="button" data-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button><button type="button" data-theme="auto" onclick="setTheme('auto')">⚙️ Otomatis</button></div></div><div class="panel security-panel"><h3>Keamanan</h3><p class="sub">Aplikasi meminta PIN setiap kali dibuka. Tanpa "Ingat perangkat", aplikasi terkunci otomatis setelah 15 menit tidak dipakai.</p><div class="toolbar"><button class="primary" onclick="openChangePin()">Ganti PIN</button><button class="secondary" onclick="logoutAll()">Keluar dari semua perangkat</button><button class="secondary" onclick="lockApp()">Kunci sekarang</button></div></div><div class="panel"><h3>Tanggal Mulai Pencatatan</h3><p class="sub">Saldo awal rekening dianggap sebagai saldo pada tanggal ini. Transaksi dan transfer sebelum tanggal mulai tetap tersimpan sebagai riwayat, tetapi tidak dihitung lagi dalam saldo saat ini.</p><div class="formgrid"><div class="field"><label>Tanggal mulai pencatatan</label><input id="accountingStartDate" type="date"></div></div><button class="primary" onclick="saveAccountingStartDate()">Simpan tanggal mulai</button></div><div class="panel"><h3>Database Google Sheets</h3><p class="sub">Seluruh transaksi dan data aplikasi tersimpan di spreadsheet pribadi Anda.</p><button class="secondary" onclick="openDatabase()">Buka database Google Sheets</button></div><div class="panel"><h3>Format import</h3><p class="sub">Excel (.xlsx/.xls) dan CSV. Baris wajib memiliki kolom Tanggal, Jenis, Rekening, Nominal. Kolom Kategori dan Keterangan opsional.</p></div></div><div class="settings-col"><div id="notifPanel"></div><div class="panel"><h3>Penjelasan Kategori</h3><p class="sub">Panduan penggunaan kategori untuk membantu menentukan pencatatan transaksi secara konsisten.</p><div id="categoryGuide"></div></div></div></div>
     </section>
   </main>
 </div>
@@ -1408,6 +1520,227 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=
 window.addEventListener('appinstalled',()=>{installEvt=null;updateAppPanel()});
 updateAppPanel();
 if(!IS_GAS&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)notify('Versi baru MY FINANCE tersedia. Tutup lalu buka lagi aplikasinya untuk memakai versi terbaru.')})})}).catch(()=>{})})}
+/* ===== MY FINANCE v6: tema gelap, skeleton, getaran, form transaksi cepat ===== */
+/* --- getaran halus (Android; diabaikan di perangkat yang tidak mendukung) --- */
+const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function haptic(kind){if(!('vibrate' in navigator)||reducedMotion()||(navigator.userActivation&&!navigator.userActivation.hasBeenActive))return;const p={tap:8,success:[14,60,22],error:[45,70,45],warn:25}[kind]||8;try{navigator.vibrate(p)}catch(e){}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.keypad button,.mobile-nav button,.qa-keys button,.qa-cat,.qa-acc,.qa-seg button,.qa-quick button,button.primary,.hero-actions button,.seg button');if(b)haptic('tap')},{passive:true});
+(function(){const _n=notify;notify=function(m,t){const s=String(m??'');if(t==='error'||s.startsWith('error:'))haptic('error');return _n.apply(this,arguments)}})();
+(function(){const _e=authError;authError=function(m){if(m)haptic('error');return _e.apply(this,arguments)}})();
+
+/* --- kategori: ikon tambahan untuk pemasukan & biaya --- */
+CATEGORY_VISUALS.unshift(
+ {keys:['gaji'],icon:'💼',bg:'#e8f7ef',fg:'#13845a'},
+ {keys:['bonus'],icon:'🎁',bg:'#fff0f3',fg:'#d0436a'},
+ {keys:['penghasilan tambahan','freelance','sampingan'],icon:'💡',bg:'#fff6df',fg:'#b07a00'},
+ {keys:['dividen'],icon:'📊',bg:'#e8f3ff',fg:'#1874c8'},
+ {keys:['cicilan','utang','kredit'],icon:'💳',bg:'#f0eaff',fg:'#6b4fc2'},
+ {keys:['sosial','kemasyarakatan','donasi','zakat'],icon:'🤝',bg:'#fff0e7',fg:'#c45a1c'},
+ {keys:['biaya transfer'],icon:'🔁',bg:'#eef2f6',fg:'#5a6b7d'},
+ {keys:['biaya','admin','layanan bank'],icon:'🏦',bg:'#eef2f6',fg:'#5a6b7d'},
+ {keys:['lainnya'],icon:'📦',bg:'#f1f3f2',fg:'#66756e'}
+);
+
+/* --- tema: terang / gelap / otomatis --- */
+const THEME_KEY='mf-theme',darkMQ=matchMedia('(prefers-color-scheme: dark)');
+function themePref(){try{return localStorage.getItem(THEME_KEY)||'auto'}catch(e){return 'auto'}}
+function rgbToHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0;const l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
+function hslStr(h,s,l,a){return 'hsla('+h.toFixed(1)+','+(s*100).toFixed(1)+'%,'+(l*100).toFixed(1)+'%,'+(a==null?1:a)+')'}
+function darkColor(r,g,b,a,role){
+ const[h,s,l]=rgbToHsl(r,g,b);a=a==null?1:a;
+ if(role==='shadow')return 'rgba(0,0,0,'+Math.min(.85,a*1.7).toFixed(2)+')';
+ if(role==='text'){if(l>=.6)return null;if(s>.3)return hslStr(h,Math.min(s,.75),Math.min(.78,Math.max(.62,1-l)),a);return hslStr(h||150,Math.min(s,.12),Math.min(.93,1-l*.72),a)}
+ if(role==='border'){if(l<.78)return null;return hslStr(h||150,Math.min(s,.18)*.8,.2+(1-l)*.25,a)}
+ // background
+ if(l>=.97&&a<.5&&s<.2)return null; // lapisan putih transparan di atas warna (mis. kartu hijau)
+ if(l>=.985)return hslStr(155,.14,.125,a);
+ if(l>=.9)return s<.35?hslStr(h||150,Math.min(s,.2),.085,a):hslStr(h,s*.5,.19,a);
+ if(l>=.72)return hslStr(h||150,s*.45,.24,a);
+ return null;
+}
+function hexToRgb(v){const m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(v);if(!m)return null;let h=m[1];if(h.length===3)h=h.split('').map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))}
+const COLOR_RE=/rgba?\(\s*(\d+(?:\.\d+)?)[ ,]+(\d+(?:\.\d+)?)[ ,]+(\d+(?:\.\d+)?)(?:\s*[,/]\s*([\d.]+%?))?\s*\)/g;
+function mapColors(value,role){let changed=false;const out=String(value).replace(COLOR_RE,(m,r,g,b,a)=>{const al=a==null?1:(a.endsWith('%')?parseFloat(a)/100:parseFloat(a));const c=darkColor(+r,+g,+b,al,role);if(c){changed=true;return c}return m});return changed?out:null}
+function splitSel(sel){const out=[];let depth=0,cur='';for(const ch of sel){if(ch==='('||ch==='[')depth++;if(ch===')'||ch===']')depth--;if(ch===','&&!depth){out.push(cur);cur='';continue}cur+=ch}out.push(cur);return out.map(s=>s.trim()).filter(Boolean)}
+function darkSel(sel){return splitSel(sel).map(s=>{if(/^(:root|html)\b/.test(s))return s.replace(/^(:root|html)/,'html.dark');return 'html.dark '+s}).join(',')}
+const DARK_PROPS=[['color','text'],['caret-color','text'],['background-color','bg'],['background-image','bg'],['border-top-color','border'],['border-right-color','border'],['border-bottom-color','border'],['border-left-color','border'],['outline-color','border'],['box-shadow','shadow'],['fill','fill'],['stroke','fill']];
+function darkRules(rules){let css='';for(const r of rules){
+ if(r.type===1&&r.selectorText){let decl='';for(const[p,role]of DARK_PROPS){const v=r.style.getPropertyValue(p);if(!v||!/rgb/.test(v))continue;let m;if(role==='fill'){const mm=v.match(/rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/);if(!mm)continue;const l=rgbToHsl(+mm[1],+mm[2],+mm[3])[2];m=mapColors(v,l>=.78?'border':'text')}else m=mapColors(v,role);if(m)decl+=p+':'+m+(r.style.getPropertyPriority(p)?' !important':'')+';'}
+  for(let i=0;i<r.style.length;i++){const p=r.style[i];if(!p.startsWith('--'))continue;const raw=r.style.getPropertyValue(p).trim();const rgb=hexToRgb(raw)||((raw.match(/^rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/)||[]).slice(1).map(Number));if(!rgb||rgb.length!==3)continue;const[h,sat,l]=rgbToHsl(rgb[0],rgb[1],rgb[2]);let role=/line|border/.test(p)?'border':l<.55?'text':l>=.85?'bg':null;if(role==='text'&&sat>.3&&l>.2)role=null;if(!role)continue;const c=darkColor(rgb[0],rgb[1],rgb[2],1,role);if(c)decl+=p+':'+c+';'}
+  if(decl)css+=darkSel(r.selectorText)+'{'+decl+'}\n'}
+ else if(r.type===4&&r.cssRules){const inner=darkRules(r.cssRules);if(inner)css+='@media '+r.conditionText+'{'+inner+'}\n'}
+ else if(r.type===12&&r.cssRules){const inner=darkRules(r.cssRules);if(inner)css+='@supports '+r.conditionText+'{'+inner+'}\n'}}
+ return css}
+function buildDarkCss(){if(document.getElementById('darkCss'))return;let css='';for(const sh of document.styleSheets){if(sh.ownerNode&&sh.ownerNode.id==='darkCss')continue;let rules;try{rules=sh.cssRules}catch(e){continue}if(rules)css+=darkRules(rules)}
+ css+=DARK_EXTRA;const st=document.createElement('style');st.id='darkCss';st.textContent=css;document.head.appendChild(st)}
+const DARK_EXTRA=`
+html.dark{color-scheme:dark}
+html.dark body{background:#0b1310}
+html.dark .hero{box-shadow:0 24px 60px -28px rgba(0,0,0,.9)}
+html.dark .sk{background:linear-gradient(90deg,#16211d 0%,#1f2c27 45%,#16211d 90%);background-size:220% 100%}
+html.dark .sk-hero{background:linear-gradient(90deg,#123528 0%,#1a4334 45%,#123528 90%);background-size:220% 100%}
+html.dark .qa-backdrop{background:rgba(0,0,0,.6)}
+html.dark .qa-cat.on .ci{box-shadow:0 0 0 2.5px #18221e,0 0 0 4.5px var(--cat-fg)}
+html.dark .qa-done{background:rgba(16,25,22,.97)}html.dark .qa-done circle{fill:#123528}
+html.dark .qa-num.zero{color:#41524a}
+html.dark .category-icon,html.dark .category-chip,html.dark .qa-cat .ci{background:color-mix(in srgb,var(--cat-bg) 16%,#17221e)!important;color:color-mix(in srgb,var(--cat-fg) 70%,#fff)}
+html.dark .seg button.on{background:#22312b;color:#7fe0b4}
+html.dark .switch span{background:#33433c}html.dark .switch input:checked+span{background:#16a36f}
+html.dark .auth-bg{opacity:.55}
+html.dark img,html.dark .brand-mark svg{filter:none}
+html.dark ::-webkit-scrollbar-thumb{background:#2a3833}
+`;
+function applyTheme(){const p=themePref(),dark=p==='dark'||(p==='auto'&&darkMQ.matches);if(dark)buildDarkCss();document.documentElement.classList.toggle('dark',dark);
+ let m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=dark?'#0b1310':'#087b55';
+ document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.theme===p))}
+function setTheme(p){try{localStorage.setItem(THEME_KEY,p)}catch(e){}applyTheme();if(typeof render==='function'&&DATA&&DATA.Transaksi)render()}
+(darkMQ.addEventListener?darkMQ.addEventListener('change',applyTheme):darkMQ.addListener(applyTheme));
+applyTheme();
+
+/* --- skeleton saat memuat data --- */
+function showSkeleton(on){document.body.classList.toggle('skeleton',!!on);if(on){document.body.classList.remove('locked');document.getElementById('authScreen').classList.remove('show')}}
+boot=async function(){const a=document.getElementById('authScreen');a.classList.remove('offline','resume');if(!getToken()){showAuth();return}
+ showSkeleton(true);await load();showSkeleton(false);
+ if(getToken()&&DATA&&DATA.Transaksi){hideAuth();return}
+ if(getToken()){document.body.classList.add('locked');a.classList.add('show','offline');setAuthText('Tidak bisa terhubung',navigator.onLine===false?'Perangkat sedang offline. Sambungkan internet, lalu coba lagi.':'Server MY FINANCE belum bisa dihubungi. Coba lagi sebentar lagi.')}};
+submitPin=async function(){
+ const remember=document.getElementById('authRemember').checked,a=document.getElementById('authScreen');
+ if(authMode==='setup'&&!firstPin){firstPin=pinValue;pinValue='';renderPinDots('ok');setAuthText('Ulangi PIN','Masukkan PIN yang sama sekali lagi untuk konfirmasi.');return}
+ if(authMode==='setup'&&firstPin!==pinValue){firstPin='';authError('PIN tidak sama. Silakan buat ulang.');setAuthText('Buat PIN','Buat PIN 6 digit untuk mengamankan MY FINANCE.');return}
+ authBusy=true;a.classList.add('busy');
+ try{const res=authMode==='setup'?await rawCall('setupPin',pinValue,remember):await rawCall('login',pinValue,remember);
+  saveToken(res.token,res.remember);renderPinDots('ok');haptic('success');setAuthText('Berhasil masuk','Memuat data keuangan…');
+  await new Promise(r=>setTimeout(r,240));showSkeleton(true);await load();showSkeleton(false);
+  if(!(DATA&&DATA.Transaksi)){if(!getToken())return;document.body.classList.add('locked');a.classList.add('show');throw new Error('Data gagal dimuat. Coba lagi.')}
+  hideAuth();if(authMode==='setup')notify('PIN berhasil dibuat. Simpan PIN Anda baik-baik.');
+ }catch(e){authError(e.message)}finally{authBusy=false;a.classList.remove('busy')}};
+
+/* --- form transaksi cepat --- */
+const QA_LAST='mf-qa-last',QA_COLORS={Pengeluaran:['#d6455d','#ef6b7f'],Pemasukan:['#0a8a5c','#16a36f'],Transfer:['#2f6fd6','#4c8df0']};
+const qa={kind:'Pengeluaran',amount:'',cat:'',acc:'',to:'',date:'',fee:'',busy:false};
+function qaLast(){try{return JSON.parse(localStorage.getItem(QA_LAST)||'{}')}catch(e){return{}}}
+function qaEnsure(){if(document.getElementById('qa'))return;const el=document.createElement('div');el.className='qa';el.id='qa';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Tambah transaksi');
+ el.innerHTML='<div class="qa-backdrop" onclick="closeQA()"></div><div class="qa-sheet"><div class="qa-grab"></div><div class="qa-head"><div class="qa-seg" id="qaSeg"><i></i><button type="button" data-k="Pengeluaran">Pengeluaran</button><button type="button" data-k="Pemasukan">Pemasukan</button><button type="button" data-k="Transfer">Transfer</button></div><button type="button" class="qa-x" onclick="closeQA()" aria-label="Tutup">✕</button></div>'+
+ '<div class="qa-scroll"><div class="qa-amount"><span class="qa-cur">Rp</span><span class="qa-num zero" id="qaAmount">0</span><span class="qa-caret"></span></div><div class="qa-hint">Ketik nominal langsung dengan keyboard</div><div class="qa-quick" id="qaQuick"></div>'+
+ '<div class="qa-catwrap"><div class="qa-label">Kategori</div><div class="qa-cats" id="qaCats"></div></div>'+
+ '<div class="qa-label" id="qaAccLabel">Rekening</div><div class="qa-accs" id="qaAccs"></div><div class="qa-label qa-to">Ke rekening</div><div class="qa-accs qa-to" id="qaAccsTo"></div>'+
+ '<div class="qa-details"><div class="qa-dates" id="qaDates"><button type="button" data-d="0">Hari ini</button><button type="button" data-d="-1">Kemarin</button><input type="date" id="qaDate" aria-label="Pilih tanggal"></div><input id="qaNote" class="qa-note" placeholder="Catatan (opsional)" maxlength="140" autocomplete="off"><button type="button" class="qa-fee-toggle" id="qaFeeToggle">+ Tambah biaya admin</button><div class="qa-fee" id="qaFeeBox"><label for="qaFee" id="qaFeeLabel">Biaya admin (Rp)</label><input id="qaFee" inputmode="numeric" autocomplete="off" placeholder="0"></div></div></div>'+
+ '<div class="qa-bottom"><div class="qa-keys" id="qaKeys">'+['1','2','3','4','5','6','7','8','9','000','0','⌫'].map(k=>'<button type="button" data-key="'+k+'"'+(k==='000'||k==='⌫'?' class="k-alt"':'')+(k==='⌫'?' aria-label="Hapus"':'')+'>'+k+'</button>').join('')+'</div><button type="button" class="qa-save" id="qaSave">Simpan</button></div>'+
+ '<div class="qa-done" id="qaDone"><svg viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="38"/><path d="M27 44l11 11 22-24"/></svg><b>Tersimpan</b><small id="qaDoneSub"></small></div></div>';
+ document.body.appendChild(el);
+ el.querySelector('#qaSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)qaSetKind(b.dataset.k)});
+ el.querySelector('#qaKeys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)qaKey(b.dataset.key)});
+ el.querySelector('#qaQuick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qa.amount=String((Number(qa.amount)||0)+Number(b.dataset.add));qaRenderAmount()});
+ el.querySelector('#qaCats').addEventListener('click',e=>{const b=e.target.closest('.qa-cat');if(!b)return;qa.cat=b.dataset.v;qaMark('#qaCats .qa-cat',qa.cat)});
+ el.querySelector('#qaAccs').addEventListener('click',e=>{const b=e.target.closest('.qa-acc');if(!b)return;qa.acc=b.dataset.v;qaMark('#qaAccs .qa-acc',qa.acc);if(qa.kind==='Transfer'&&qa.to===qa.acc){qa.to='';qaMark('#qaAccsTo .qa-acc','')}qaValidate()});
+ el.querySelector('#qaAccsTo').addEventListener('click',e=>{const b=e.target.closest('.qa-acc');if(!b)return;if(b.dataset.v===qa.acc){notify('Rekening tujuan harus berbeda dari rekening asal.','error');return}qa.to=b.dataset.v;qaMark('#qaAccsTo .qa-acc',qa.to);qaValidate()});
+ el.querySelector('#qaDates').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=new Date();d.setDate(d.getDate()+Number(b.dataset.d));qaSetDate(localDateKey(d))});
+ el.querySelector('#qaDate').addEventListener('change',e=>{if(e.target.value)qaSetDate(e.target.value)});
+ el.querySelector('#qaFeeToggle').addEventListener('click',()=>{el.querySelector('#qaFeeBox').classList.add('show');el.querySelector('#qaFeeToggle').style.display='none';el.querySelector('#qaFee').focus()});
+ el.querySelector('#qaFee').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,12);e.target.value=d?Number(d).toLocaleString('id-ID'):'';qa.fee=d});
+ el.querySelector('#qaSave').addEventListener('click',qaSave);
+}
+function localDateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function qaMark(sel,v){document.querySelectorAll(sel).forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+function qaSetDate(v){qa.date=v;const t=today(),y=(()=>{const d=new Date();d.setDate(d.getDate()-1);return localDateKey(d)})();document.querySelectorAll('#qaDates button').forEach(b=>b.classList.toggle('on',(b.dataset.d==='0'&&v===t)||(b.dataset.d==='-1'&&v===y)));const inp=document.getElementById('qaDate');inp.value=v;inp.classList.toggle('on',v!==t&&v!==y)}
+function qaRenderAmount(bump){const el=document.getElementById('qaAmount'),n=Number(qa.amount)||0;el.textContent=n.toLocaleString('id-ID');el.classList.toggle('zero',!n);if(bump!==false){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}qaValidate()}
+function qaKey(k){if(qa.busy)return;if(k==='⌫')qa.amount=qa.amount.slice(0,-1);else{let s=(qa.amount==='0'?'':qa.amount)+k;s=s.replace(/^0+/,'');if(s.length>12)return;qa.amount=s}qaRenderAmount()}
+function qaValidate(){const btn=document.getElementById('qaSave');if(!btn)return;const n=Number(qa.amount)||0;let ok=n>0&&qa.acc&&(qa.kind!=='Transfer'||(qa.to&&qa.to!==qa.acc));btn.disabled=!ok||qa.busy;
+ const label={Pengeluaran:'Simpan pengeluaran',Pemasukan:'Simpan pemasukan',Transfer:'Simpan transfer'}[qa.kind];btn.textContent=qa.busy?'Menyimpan…':(n?label+' · '+money(n):label)}
+function qaCategoryList(kind){const cats=kind==='Pemasukan'?(DATA.categories?.income||[]):(DATA.categories?.expense||[]);const since=new Date();since.setDate(since.getDate()-90);const key=localDateKey(since),freq={};
+ (DATA.Transaksi||[]).forEach(t=>{if(t.Jenis===kind&&dateOnly(t.Tanggal)>=key)freq[t.Kategori]=(freq[t.Kategori]||0)+1});
+ return cats.map((c,i)=>({c,i,f:freq[c]||0})).sort((a,b)=>b.f-a.f||a.i-b.i).map(x=>x.c)}
+function qaAccButtons(list,bal){return list.map(n=>'<button type="button" class="qa-acc" data-v="'+esc(n)+'">'+accountAvatar(n)+'<span><b>'+esc(n)+'</b><small>'+compactMoney(bal[n]||0)+'</small></span></button>').join('')}
+function qaSetKind(kind){qa.kind=kind;const el=document.getElementById('qa'),last=qaLast()[kind]||{},c=QA_COLORS[kind];
+ el.classList.toggle('transfer',kind==='Transfer');el.style.setProperty('--qa-c',c[0]);el.style.setProperty('--qa-c2',c[1]);
+ const idx=['Pengeluaran','Pemasukan','Transfer'].indexOf(kind);el.querySelector('.qa-seg i').style.transform='translateX('+(idx*100)+'%)';el.querySelectorAll('#qaSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===kind));
+ if(kind!=='Transfer'){const cats=qaCategoryList(kind);document.getElementById('qaCats').innerHTML=cats.map(c=>{const v=categoryVisual(c);return '<button type="button" class="qa-cat" data-v="'+esc(c)+'"><span class="ci" style="--cat-bg:'+v.bg+';--cat-fg:'+v.fg+'">'+v.icon+'</span><span>'+esc(c)+'</span></button>'}).join('');qa.cat=cats.includes(last.cat)?last.cat:cats[0]||'';qaMark('#qaCats .qa-cat',qa.cat)}
+ const accounts=(DATA.Rekening||[]).filter(a=>a.Aktif!==false&&a.Aktif!=='false').map(a=>a.Nama),bal=accountBalances();
+ document.getElementById('qaAccs').innerHTML=qaAccButtons(accounts,bal);document.getElementById('qaAccsTo').innerHTML=qaAccButtons(accounts,bal);
+ setText('qaAccLabel',kind==='Transfer'?'Dari rekening':kind==='Pemasukan'?'Masuk ke rekening':'Bayar dari rekening');
+ qa.acc=accounts.includes(last.acc)?last.acc:(accounts[0]||'');qa.to=kind==='Transfer'&&accounts.includes(last.to)&&last.to!==qa.acc?last.to:(kind==='Transfer'?(accounts.find(a=>a!==qa.acc)||''):'');
+ qaMark('#qaAccs .qa-acc',qa.acc);qaMark('#qaAccsTo .qa-acc',qa.to);
+ setText('qaFeeLabel',kind==='Transfer'?'Biaya transfer (Rp)':'Biaya admin (Rp)');document.getElementById('qaFeeToggle').textContent=kind==='Transfer'?'+ Tambah biaya transfer':'+ Tambah biaya admin';
+ document.getElementById('qaQuick').innerHTML=(kind==='Pemasukan'?[50000,100000,500000,1000000]:[10000,20000,50000,100000]).map(v=>'<button type="button" data-add="'+v+'">+'+(v>=1000000?v/1000000+'jt':v/1000+'rb')+'</button>').join('');
+ setTimeout(()=>{const on=document.querySelector('#qaCats .qa-cat.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});const a=document.querySelector('#qaAccs .qa-acc.on');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})},60);
+ qaValidate()}
+function openQA(kind){if(!DATA||!DATA.Transaksi){notify('Data belum selesai dimuat.');return}qaEnsure();const el=document.getElementById('qa');
+ Object.assign(qa,{amount:'',fee:'',busy:false});document.getElementById('qaNote').value='';document.getElementById('qaFee').value='';document.getElementById('qaFeeBox').classList.remove('show');document.getElementById('qaFeeToggle').style.display='';document.getElementById('qaDone').classList.remove('show');
+ qaSetKind(kind||qaLast().kind||'Pengeluaran');qaSetDate(today());qaRenderAmount(false);
+ el.classList.add('show');document.body.style.overflow='hidden';toggleMoreSheet(false);
+ try{if(!(history.state&&history.state.qa))history.pushState({qa:1},'')}catch(e){}}
+function closeQA(fromPop){const el=document.getElementById('qa');if(!el||!el.classList.contains('show'))return;el.classList.remove('show');document.body.style.overflow='';if(!fromPop){try{if(history.state&&history.state.qa)history.back()}catch(e){}}}
+window.addEventListener('popstate',()=>closeQA(true));
+document.addEventListener('keydown',e=>{const el=document.getElementById('qa');if(!el||!el.classList.contains('show'))return;if(e.key==='Escape'){closeQA();return}
+ const t=e.target;if(t&&(t.id==='qaNote'||t.id==='qaFee'||t.id==='qaDate'))return;
+ if(/^\d$/.test(e.key)){qaKey(e.key);e.preventDefault()}else if(e.key==='Backspace'){qaKey('⌫');e.preventDefault()}else if(e.key==='Enter'){if(!document.getElementById('qaSave').disabled)qaSave();e.preventDefault()}});
+async function qaSave(){if(qa.busy)return;const n=Number(qa.amount)||0;if(!(n>0)){notify('Isi nominal terlebih dahulu.','error');return}
+ qa.busy=true;qaValidate();const note=document.getElementById('qaNote').value.trim(),fee=Number(qa.fee)||0;
+ try{
+  if(qa.kind==='Transfer')await call('saveTransfer',{Tanggal:qa.date,DariRekening:qa.acc,KeRekening:qa.to,Nominal:String(n),Biaya:String(fee),Keterangan:note});
+  else await call('saveTransaction',{Jenis:qa.kind,Tanggal:qa.date,Kategori:qa.cat,Rekening:qa.acc,Nominal:String(n),BiayaTransaksi:String(fee),Keterangan:note});
+  const last=qaLast();last.kind=qa.kind;last[qa.kind]={cat:qa.cat,acc:qa.acc,to:qa.to};try{localStorage.setItem(QA_LAST,JSON.stringify(last))}catch(e){}
+  haptic('success');setText('qaDoneSub',(qa.kind==='Transfer'?qa.acc+' → '+qa.to:qa.cat+' · '+qa.acc)+' · '+money(n+fee));document.getElementById('qaDone').classList.add('show');
+  const reload=load();await new Promise(r=>setTimeout(r,900));closeQA();await reload;
+ }catch(e){if(!e.silent)notify(e.message,'error')}finally{qa.busy=false;qaValidate()}}
+openTx=function(){openQA()};
+openTxType=function(j){openQA(j)};
+openTransfer=function(){openQA('Transfer')};
+
+/* --- kartu pemasukan/pengeluaran: info berguna bila belum ada pembanding --- */
+(function(){const _rk=renderKpis;renderKpis=function(ctx){_rk(ctx);try{
+ const t=today(),day=Number(t.slice(8,10)),dim=new Date(Number(t.slice(0,4)),Number(t.slice(5,7)),0).getDate(),month=t.slice(0,7);
+ const inc=document.getElementById('incomeSub'),out=document.getElementById('expenseSub');
+ if(out&&/Belum ada data pembanding/.test(out.textContent)){const avg=ctx.out/day;out.innerHTML=ctx.out?'≈ <b>'+compactMoney(avg)+'</b>/hari · proyeksi akhir bulan <b>'+compactMoney(avg*dim)+'</b>':'<span class="muted">Belum ada pengeluaran bulan ini</span>'}
+ if(inc&&/Belum ada data pembanding/.test(inc.textContent)){const lastIn=(ctx.tx||[]).filter(x=>x.Jenis==='Pemasukan'&&dateOnly(x.Tanggal).slice(0,7)===month).sort((a,b)=>dateOnly(b.Tanggal).localeCompare(dateOnly(a.Tanggal)))[0];
+  inc.innerHTML=lastIn?'Terakhir: <b>'+esc(lastIn.Kategori||'Pemasukan')+'</b> · '+fmtDate(lastIn.Tanggal,{day:'numeric',month:'short'})+' · sisa '+(dim-day)+' hari':'<span class="muted">Belum ada pemasukan bulan ini</span>'}
+ }catch(e){}}})();
+
+/* --- cicilan jatuh tempo tampil sebagai tagihan di Auto Debit --- */
+(function(){const _ad=renderAutoDebitPage;renderAutoDebitPage=function(pending){_ad(pending);try{
+ const t=today(),bills=(DATA.Utang_Piutang||[]).filter(a=>a.Jenis==='Utang'&&Number(a.Sisa)>0&&a.JatuhTempo&&daysBetween(t,dateOnly(a.JatuhTempo))<=3).sort((a,b)=>dateOnly(a.JatuhTempo).localeCompare(dateOnly(b.JatuhTempo)));
+ if(!bills.length)return;const box=document.getElementById('autoDebitPendingTable');if(!box)return;const v=categoryVisual('Cicilan / utang');
+ const html=bills.map(a=>{const amt=Number(a.CicilanBulanan)>0?Math.min(Number(a.CicilanBulanan),Number(a.Sisa)):Number(a.Sisa);return '<div class="pend-row debt-bill"><span class="category-icon" style="--cat-bg:'+v.bg+';--cat-fg:'+v.fg+'">'+v.icon+'</span><div class="pend-copy"><b>Cicilan '+esc(a.Nama)+'</b><small>Jatuh tempo '+fmtDate(a.JatuhTempo)+' · '+esc(a.Rekening||'')+' '+dueChip(a.JatuhTempo)+'</small></div><b class="pend-amt money-val">'+money(amt)+'</b>'+debtPaymentButton(a)+'</div>'}).join('');
+ if(/Tidak ada tagihan yang menunggu/.test(box.textContent))box.innerHTML=html;else box.insertAdjacentHTML('afterbegin',html);
+ setText('adPendingCount',(pending.length+bills.length)+' tagihan');
+ }catch(e){}}})();
+
+/* --- Pengaturan: Notifikasi Telegram & Otomatisasi --- */
+let NOTIF=null,notifSaveTimer=null,tgPoll=null;
+const NOTIF_ITEMS=[['Penting',[['due','Jatuh tempo utang & piutang','H-3, hari H, dan setiap hari bila terlambat'],['autodebit','Auto debit menunggu konfirmasi','Supaya saldo di aplikasi tetap sesuai'],['security','Peringatan keamanan','PIN salah berkali-kali, PIN diganti, keluar dari semua perangkat']]],
+ ['Kebiasaan',[['budget','Anggaran 80% & 100%','Sekali per kategori setiap bulan'],['overspend','Pengeluaran melebihi pemasukan','Sekali per bulan saat pertama terjadi'],['idle','Pengingat mencatat','Bila 3 hari belum ada transaksi baru'],['weekly','Ringkasan mingguan','Setiap Senin: masuk, keluar, kategori terbesar'],['monthly','Laporan bulanan','Setiap tanggal 1: laporan lengkap bulan sebelumnya']]]];
+const AUTO_ITEMS=[['autoBudget','Salin anggaran tiap tanggal 1','Bila bulan baru belum diatur, anggaran bulan lalu disalin otomatis'],['backup','Backup mingguan ke Google Drive','Setiap Minggu dini hari, 8 salinan terakhir disimpan di folder "MY FINANCE Backup"'],['stocks','Perbarui harga saham harian','Hari kerja pukul 17.00 setelah bursa tutup']];
+const TG_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.6 2.9 11.7c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.2c.3-1.3-.5-1.9-1.6-1.4ZM9.3 14.5l8.6-7.7c.4-.3-.1-.5-.6-.2L6.7 13.3"/></svg>';
+function appPublicUrl(){return IS_GAS?'':location.origin+location.pathname}
+function switchRow(key,title,desc,on){return '<label class="switch-row"><span class="sr-copy"><b>'+title+'</b><small>'+desc+'</small></span><span class="switch"><input type="checkbox" data-cfg="'+key+'"'+(on?' checked':'')+'><span></span></span></label>'}
+function fmtWhen(iso){if(!iso)return '–';const d=new Date(iso);return d.toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function renderNotifPanel(){const box=document.getElementById('notifPanel');if(!box)return;
+ if(!NOTIF){box.innerHTML='<div class="panel"><h3>Notifikasi Telegram</h3><div class="sk sk-line" style="width:70%"></div><div class="sk sk-line" style="width:45%"></div></div>';return}
+ const n=NOTIF,c=n.cfg;let tg;
+ if(n.connected)tg='<div class="tg-status ok"><span class="tg-ico">'+TG_ICON+'</span><span><b>Terhubung ✓</b><small>'+esc(n.chatName||'Akun Telegram Anda')+(n.bot?' · via @'+esc(n.bot):'')+'</small></span></div><div class="toolbar"><button class="primary" onclick="tgAction(\'tgTest\')">Kirim pesan uji</button><button class="secondary" onclick="tgAction(\'tgDigestNow\')">Kirim ringkasan sekarang</button><button class="secondary" onclick="tgDisconnect()">Putuskan</button></div>';
+ else if(n.hasToken)tg='<div class="tg-status"><span class="tg-ico">'+TG_ICON+'</span><span><b>Bot @'+esc(n.bot)+' siap</b><small id="tgWait">Ketuk "Hubungkan Telegram", lalu tekan <b>Mulai / Start</b> di Telegram.</small></span></div><div class="toolbar"><button class="primary" onclick="tgConnect()">Hubungkan Telegram</button><button class="secondary" onclick="tgDisconnect(true)">Ganti token</button></div>';
+ else tg='<div class="tg-status"><span class="tg-ico">'+TG_ICON+'</span><span><b>Belum terhubung</b><small>Pengingat tagihan, anggaran, dan laporan langsung ke HP Anda.</small></span></div><ol class="tg-steps"><li>Buka Telegram, cari <b>@BotFather</b>, kirim <code>/newbot</code>.</li><li>Beri nama bebas, misalnya <i>MY FINANCE Saya</i>, lalu username berakhiran <code>bot</code>.</li><li>Salin <b>token</b> yang diberikan BotFather dan tempel di bawah.</li></ol><div class="tg-token"><input id="tgToken" type="password" autocomplete="off" spellcheck="false" placeholder="123456789:ABCdef…"><button class="primary" onclick="tgSaveToken()">Simpan token</button></div>';
+ const hours=Array.from({length:17},(_,i)=>i+5).map(h=>'<option value="'+h+'"'+(Number(c.hour)===h?' selected':'')+'>'+String(h).padStart(2,'0')+'.00</option>').join('');
+ const toggles=NOTIF_ITEMS.map(([g,items])=>'<div class="qa-label">'+g+'</div>'+items.map(i=>switchRow(i[0],i[1],i[2],c[i[0]])).join('')).join('')+'<div class="hour-pick"><span class="sr-copy" style="flex:1"><b style="font-size:13.5px">Jam kirim ringkasan</b><small style="display:block;font-size:12px;color:#81948a">Ringkasan harian, mingguan, dan bulanan dikirim pada jam ini (WIB)</small></span><select data-cfg="hour">'+hours+'</select></div>';
+ const sched=n.scheduler?'<div class="auto-ok">✓ Penjadwal aktif · terakhir berjalan '+fmtWhen(n.lastRun)+'</div>':'<div class="auto-warn"><b>Penjadwal belum aktif.</b> Buka editor Apps Script, pilih fungsi <code>setupOtomatisasi</code>, klik <b>Run</b>, lalu setujui izin. Atau <a href="#" onclick="enableScheduler();return false">aktifkan dari sini</a>.</div>';
+ box.innerHTML='<div class="panel"><h3>Notifikasi Telegram</h3><p class="sub">Pesan dikirim oleh bot pribadi Anda. Token dan data tetap tersimpan di Apps Script Anda sendiri.</p>'+tg+'<div class="notif-toggles"'+(n.connected?'':' style="opacity:.55"')+'>'+toggles+'</div></div>'+
+  '<div class="panel"><h3>Otomatisasi</h3><p class="sub">Berjalan sendiri di server, walaupun aplikasi tidak dibuka.</p>'+sched+AUTO_ITEMS.map(i=>switchRow(i[0],i[1],i[2],c[i[0]])).join('')+'<div class="toolbar" style="margin-top:10px"><button class="secondary" onclick="backupNow()">Backup sekarang</button>'+(n.backupFolderUrl?'<a class="secondary btn" href="'+esc(n.backupFolderUrl)+'" target="_blank" rel="noopener">Buka folder backup</a>':'')+'</div><p class="sub" style="margin-top:8px">Backup terakhir: '+fmtWhen(n.lastBackup)+'</p></div>';
+ box.querySelectorAll('[data-cfg]').forEach(el=>el.addEventListener('change',()=>{const k=el.dataset.cfg;NOTIF.cfg[k]=el.type==='checkbox'?el.checked:Number(el.value);clearTimeout(notifSaveTimer);notifSaveTimer=setTimeout(saveNotifCfg,450)}));
+}
+async function loadNotifPanel(){renderNotifPanel();try{NOTIF=await call('getNotifSettings');renderNotifPanel()}catch(e){const box=document.getElementById('notifPanel');if(box&&!e.silent)box.innerHTML='<div class="panel"><h3>Notifikasi Telegram</h3><div class="auto-warn">'+esc(e.message)+'</div></div>'}}
+async function saveNotifCfg(){try{NOTIF.cfg=await call('saveNotifSettings',NOTIF.cfg,appPublicUrl());notify('Pengaturan notifikasi tersimpan.')}catch(e){notify(e.message,'error')}}
+async function tgSaveToken(){const v=(document.getElementById('tgToken').value||'').trim();if(!v){notify('Tempel token dari @BotFather terlebih dahulu.','error');return}
+ try{const r=await call('tgSaveToken',v,appPublicUrl());NOTIF=await call('getNotifSettings');renderNotifPanel();notify('Token tersimpan. Bot @'+r.bot+' siap dihubungkan.');haptic('success')}catch(e){notify(e.message,'error')}}
+async function tgConnect(){const w=window.open('about:blank','_blank');try{const r=await call('tgLink');if(w)w.location.href=r.link;else location.href=r.link;startTgPoll()}catch(e){if(w)w.close();notify(e.message,'error')}}
+function startTgPoll(){clearInterval(tgPoll);let n=0;const el=document.getElementById('tgWait');if(el)el.innerHTML='Menunggu Anda menekan <b>Start</b> di Telegram…';
+ tgPoll=setInterval(async()=>{if(++n>45){clearInterval(tgPoll);const e2=document.getElementById('tgWait');if(e2)e2.textContent='Belum terdeteksi. Ketuk "Hubungkan Telegram" lagi.';return}
+  try{const r=await call('tgCheckLink');if(r.connected){clearInterval(tgPoll);haptic('success');notify('Telegram terhubung! Cek pesan dari bot Anda.');NOTIF=await call('getNotifSettings');renderNotifPanel()}}catch(e){clearInterval(tgPoll);notify(e.message,'error')}},3000)}
+async function tgAction(fn){try{await call(fn);notify(fn==='tgTest'?'Pesan uji terkirim ke Telegram.':'Ringkasan terkirim ke Telegram.');haptic('success')}catch(e){notify(e.message,'error')}}
+async function tgDisconnect(change){if(!confirm(change?'Ganti token bot? Telegram perlu dihubungkan ulang.':'Putuskan Telegram? Notifikasi tidak akan dikirim lagi.'))return;try{await call('tgDisconnect');NOTIF=await call('getNotifSettings');renderNotifPanel();notify(change?'Silakan tempel token baru.':'Telegram diputuskan.')}catch(e){notify(e.message,'error')}}
+async function backupNow(){notify('Membuat backup…');try{const r=await call('backupNow');NOTIF=await call('getNotifSettings');renderNotifPanel();notify('Backup tersimpan: '+r.name);haptic('success')}catch(e){notify(e.message,'error')}}
+async function enableScheduler(){try{const ok=await call('enableScheduler');NOTIF=await call('getNotifSettings');renderNotifPanel();notify(ok?'Penjadwal aktif.':'Penjadwal belum aktif.')}catch(e){notify(e.message,'error')}}
+(function(){const _go=go;go=function(page){const r=_go.apply(this,arguments);if(page==='settings'){applyTheme();loadNotifPanel()}else clearInterval(tgPoll);return r}})();
+(function(){const _rc=rawCall;rawCall=function(){return _rc.apply(this,arguments).catch(e=>{if(/authoriz|permission to call|required permissions/i.test(e&&e.message||''))e=new Error('Server perlu izin baru. Buka editor Apps Script, pilih fungsi setupOtomatisasi, klik Run, lalu setujui izinnya.');throw e})}})();
 boot();
 </script>
 </body>

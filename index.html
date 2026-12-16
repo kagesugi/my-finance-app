@@ -2181,7 +2181,9 @@ function accentMap(value,hue,keepAll){let changed=false;const out=String(value).
 function accentRules(rules,hue,fromDark){let css='';for(const r of rules){
  if(r.type===1&&r.selectorText){const parts=splitSel(r.selectorText);if(ACC_EXCL.test(r.selectorText))continue;let decl='';
   for(let i=0;i<r.style.length;i++){const p=r.style[i],v=r.style.getPropertyValue(p);if(!v)continue;let m=null;
-   if(p.startsWith('--')){const rgb=hexToRgb(v.trim());if(rgb){const[h,s]=rgbToHsl(rgb[0],rgb[1],rgb[2]);if(h>=115&&h<=180&&s>=.15)m=hslStr(hue,s,rgbToHsl(rgb[0],rgb[1],rgb[2])[2],1)}else if(/rgb/.test(v))m=accentMap(v,hue)}
+   if(p.startsWith('--')){const rgb=hexToRgb(v.trim());if(rgb){const[h,s]=rgbToHsl(rgb[0],rgb[1],rgb[2]);if(h>=115&&h<=180&&s>=.15)m=hslStr(hue,s,rgbToHsl(rgb[0],rgb[1],rgb[2])[2],1)}else if(/rgb/.test(v))m=accentMap(v,hue);else if(fromDark){const hm=/^hsla?\(\s*([\d.]+)[ ,]+([\d.]+)%[ ,]+([\d.]+)%(?:[ ,\/]+([\d.]+))?\s*\)$/.exec(v.trim());if(hm&&+hm[1]>=115&&+hm[1]<=180&&+hm[2]>=15)m=hslStr(hue,+hm[2]/100,+hm[3]/100,hm[4]==null?1:+hm[4])}
+    /* nilai gelap tetap dipasang ulang agar tidak tertimpa variabel aksen versi terang (mis. --ink) */
+    if(fromDark&&!m)m=v}
    else if(/rgb/.test(v))m=accentMap(v,hue,fromDark);if(m)decl+=p+':'+m+(r.style.getPropertyPriority(p)?' !important':'')+';'}
   if(decl)css+=parts.map(s=>fromDark?s.replace(/html\.dark/,'html.dark.acc'):(/^(:root|html)\b/.test(s)?s.replace(/^(:root|html)/,'html.acc'):'html.acc '+s)).join(',')+'{'+decl+'}\n'}
  else if((r.type===4||r.type===12)&&r.cssRules){const inner=accentRules(r.cssRules,hue,fromDark);if(inner)css+=(r.type===4?'@media ':'@supports ')+r.conditionText+'{'+inner+'}\n'}}return css}
